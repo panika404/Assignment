@@ -6,7 +6,7 @@ import re
 import subprocess
 import tempfile
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 EXERCISE = "exercises/practice/line-up"
 REFACTORED = """{
     print $1 ", you are the " $2 suffix($2) " customer we serve today. Thank you!"
@@ -39,7 +39,7 @@ def validate(root: Path) -> subprocess.CompletedProcess[str]:
 
 
 def count_tests(output: str) -> int:
-    found = re.findall(r"(?m)^1\\.\\.(\\d+)$", output)
+    found = re.findall(r"(?m)^1[.][.]([0-9]+)$", output)
     return max(map(int, found), default=0)
 
 
