@@ -6,7 +6,7 @@ import re
 import subprocess
 import tempfile
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 EXERCISE = "exercises/practice/grains"
 ALT = Path(__file__).with_name("alternative.awk")
 CASES = ["1", "2", "3", "4", "16", "32", "64", "0", "-1", "65", "total"]
