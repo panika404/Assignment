@@ -7,7 +7,7 @@ import statistics
 import subprocess
 import tempfile
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 EXERCISE = "exercises/practice/anagram"
 REPETITIONS = 5
 LOOP_COUNT = 2000
