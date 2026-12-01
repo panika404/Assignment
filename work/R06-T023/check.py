@@ -2,6 +2,7 @@
 """Prove that the existing OCR zero test rejects a behavioral reference mutant."""
 from pathlib import Path
 from shutil import copytree, ignore_patterns
+import json
 import re
 import subprocess
 import tempfile
@@ -37,7 +38,14 @@ def main() -> None:
         if test_count(baseline.stdout) == 0:
             raise SystemExit("Validator reported zero Bats tests.")
 
-        reference = scratch / EXERCISE / ".meta" / "example.awk"
+        config = json.loads((scratch / EXERCISE / ".meta" / "config.json").read_text())
+        example_path = config["files"]["example"][0]
+        solution_path = config["files"]["solution"][0]
+        test_path = config["files"]["test"][0]
+        for required in (example_path, solution_path, test_path):
+            if not (scratch / EXERCISE / required).is_file():
+                raise SystemExit(f"Missing configured exercise file: {required}")
+        reference = scratch / EXERCISE / example_path
         source = reference.read_text()
         if source.count(OLD) != 1:
             raise SystemExit("Expected exactly one zero mapping to mutate.")
