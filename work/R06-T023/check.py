@@ -6,7 +6,7 @@ import re
 import subprocess
 import tempfile
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 EXERCISE = "exercises/practice/ocr-numbers"
 OLD = 'digit[" _ | ||_|"] = "0"'
 MUTANT = 'digit[" _ | ||_|"] = "9"'
